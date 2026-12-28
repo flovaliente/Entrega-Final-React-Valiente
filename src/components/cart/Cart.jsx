@@ -73,11 +73,12 @@ const Cart = () =>{
                     </ul>
                 </div>
             </div>
-            <div>Cart</div>
-            <input type="text" placeholder='Nombre' value={buyer.name} onChange={(e) => setBuyer({ ...buyer, name: e.target.value})} />
-            <input type="number" placeholder='Telefono' value={buyer.phone} onChange={(e) => setBuyer({ ...buyer, phone: e.target.value})} />
-            <input type="text" placeholder='Email' value={buyer.email} onChange={(e) => setBuyer({ ...buyer, email: e.target.value})} />
-            <button onClick={createOrder}>Finalizar Compra</button>
+            <div className="cart-form">
+                <input type="text" placeholder='Nombre' value={buyer.name} onChange={(e) => setBuyer({ ...buyer, name: e.target.value})} />
+                <input type="number" placeholder='Telefono' value={buyer.phone} onChange={(e) => setBuyer({ ...buyer, phone: e.target.value})} />
+                <input type="text" placeholder='Email' value={buyer.email} onChange={(e) => setBuyer({ ...buyer, email: e.target.value})} />
+                <button onClick={createOrder}>Finalizar Compra</button>
+            </div>
         </>
     )
 }

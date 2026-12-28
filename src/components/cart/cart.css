@@ -114,3 +114,31 @@
     font-weight: bold;
     color: #000;
   }
+
+.cart-form {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+/*---CELULAR---*/
+@media (max-width: 768px) {
+  .cart-container {
+    margin: 64px 0 20px;
+  }
+  .cart-container .cart-details ul li {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .cart-container .cart-details ul li .cart-item-info {
+    width: 100%;
+    text-align: left;
+  }
+  .cart-form {
+    flex-direction: column;
+  }
+  .cart-form input {
+    padding: 12px;
+    font-size: 16px; /* Con menos de 16px, iOS hace zoom al tocar el campo */
+  }
+}

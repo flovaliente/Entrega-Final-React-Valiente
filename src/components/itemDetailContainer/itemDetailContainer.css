@@ -286,3 +286,29 @@ input {
 .product-page .product-content .product-details .shipping .shipping-info i {
     padding-right: 8px;
 }
+
+/*---CELULAR---*/
+@media (max-width: 768px) {
+    .product-page {
+        width: 100%;
+    }
+    .product-page .product-content {
+        flex-direction: column;
+    }
+    .product-page .product-content .product-images .thumbnails {
+        display: none; /* En pantallas chicas alcanza con la foto principal */
+    }
+    .product-page .product-content .product-images .main-image {
+        width: 100%;
+    }
+    .product-page .product-content .product-details {
+        margin-left: 0;
+    }
+    .product-page .product-content .product-details .price-section {
+        margin-left: 0;
+    }
+    .product-page .product-content .product-details .product-options .actions .btn {
+        flex: 1;
+        padding: 0 16px;
+    }
+}

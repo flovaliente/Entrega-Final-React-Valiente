@@ -15,6 +15,7 @@ import MenuItem from '@mui/material/MenuItem';
 import CartWidget from '../cartWidget/CartWidget';
 
 const pages = ['Shop', 'Rebajas', 'Locales'];
+const categories = ['Blusa', 'Camisa', 'Chaleco', 'Buzo', 'Campera', 'Vestido', 'Pantalon', 'Pollera', 'Calzado'];
 
 const Navbar = () => {
     const [anchorElNav, setAnchorElNav] = React.useState(null);
@@ -48,7 +49,7 @@ const Navbar = () => {
                             noWrap
                             sx={{
                                 mr: 2,
-                                display: { xs: 'none', md: 'flex' },
+                                display: 'flex',
                                 fontFamily: 'monospace',
                                 fontWeight: 700,
                                 letterSpacing: '.3rem',
@@ -62,14 +63,14 @@ const Navbar = () => {
                     
 
                     {/*Menu hamburguesa en mobile*/}
-                    <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
+                    <Box sx={{ order: { xs: -1, md: 0 }, display: { xs: 'flex', md: 'none' } }}>
                         <IconButton
                             size="large"
                             aria-label="menu"
                             aria-controls="menu-appbar"
                             aria-haspopup="true"
                             onClick={handleOpenNavMenu}
-                            color="inherit"
+                            sx={{ color: '#202020' }}
                         >
                             <MenuIcon />
                         </IconButton>
@@ -83,9 +84,12 @@ const Navbar = () => {
                             onClose={handleCloseNavMenu}
                             sx={{ display: { xs: 'block', md: 'none' } }}
                         >
-                            {pages.map((page) => (
-                                <MenuItem key={page} onClick={handleCloseNavMenu}>
-                                    <Typography sx={{ textAlign: 'center' }}>{page}</Typography>
+                            <MenuItem component={Link} to="/" onClick={handleCloseNavMenu}>
+                                Ver todo
+                            </MenuItem>
+                            {categories.map((category) => (
+                                <MenuItem key={category} component={Link} to={`/category/${category}`} onClick={handleCloseNavMenu}>
+                                    {category}
                                 </MenuItem>
                             ))}
                         </Menu>
@@ -111,52 +115,13 @@ const Navbar = () => {
                                         anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
                                         transformOrigin={{ vertical: 'top', horizontal: 'left' }}
                                     >
-                                        <MenuItem onClick={handleCloseShopMenu}>
-                                            <Link to="/category/Blusa" style={{ textDecoration: 'none', color: 'black' }}>
-                                                Blusa
-                                            </Link>
-                                        </MenuItem>
-                                        <MenuItem onClick={handleCloseShopMenu}>
-                                            <Link to="/category/Camisa" style={{ textDecoration: 'none', color: 'black' }}>
-                                                Camisa
-                                            </Link>
-                                        </MenuItem>
-                                        
-                                        <MenuItem onClick={handleCloseShopMenu}>
-                                            <Link to="/category/Chaleco" style={{ textDecoration: 'none', color: 'black' }}>
-                                                Chaleco
-                                            </Link>
-                                        </MenuItem>
-                                        <MenuItem onClick={handleCloseShopMenu}>
-                                            <Link to="/category/Buzo" style={{ textDecoration: 'none', color: 'black' }}>
-                                                Buzo
-                                            </Link>
-                                        </MenuItem>
-                                        <MenuItem onClick={handleCloseShopMenu}>
-                                            <Link to="/category/Campera" style={{ textDecoration: 'none', color: 'black' }}>
-                                                Campera
-                                            </Link>
-                                        </MenuItem>
-                                        <MenuItem onClick={handleCloseShopMenu}>
-                                            <Link to="/category/Vestido" style={{ textDecoration: 'none', color: 'black' }}>
-                                                Vestido
-                                            </Link>
-                                        </MenuItem>
-                                        <MenuItem onClick={handleCloseShopMenu}>
-                                            <Link to="/category/Pantalon" style={{ textDecoration: 'none', color: 'black' }}>
-                                                Pantalon
-                                            </Link>
-                                        </MenuItem>
-                                        <MenuItem onClick={handleCloseShopMenu}>
-                                            <Link to="/category/Pollera" style={{ textDecoration: 'none', color: 'black' }}>
-                                                Pollera
-                                            </Link>
-                                        </MenuItem>
-                                        <MenuItem onClick={handleCloseShopMenu}>
-                                            <Link to="/category/Calzado" style={{ textDecoration: 'none', color: 'black' }}>
-                                                Calzado
-                                            </Link>
-                                        </MenuItem>
+                                        {categories.map((category) => (
+                                            <MenuItem key={category} onClick={handleCloseShopMenu}>
+                                                <Link to={`/category/${category}`} style={{ textDecoration: 'none', color: 'black' }}>
+                                                    {category}
+                                                </Link>
+                                            </MenuItem>
+                                        ))}
                                     </Menu>
                                 </Box>
                             ) : (
