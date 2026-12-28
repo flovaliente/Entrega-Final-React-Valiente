@@ -1,6 +1,7 @@
 import React, { useEffect ,useState } from 'react';
 import { useContext } from 'react';
 import { ShopContext } from '../../context/ShopContext';
+import itauLogo from '../../assets/itau.png';
 
 
 const ItemDetail = ({ product }) => {
@@ -61,7 +62,7 @@ const ItemDetail = ({ product }) => {
             
                     <div className="itau-button">
                         <button className="millas-button">
-                            <img src="../public/img/itau.png" alt="Itau"/> CANJEÁ ACÁ TUS MILLAS ITAÚ
+                            <img src={itauLogo} alt="Itau"/> CANJEÁ ACÁ TUS MILLAS ITAÚ
                         </button>
                     </div>
                     

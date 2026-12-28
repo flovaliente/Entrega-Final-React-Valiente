@@ -3,6 +3,7 @@ import { useFetch } from '../../customHooks/useFetch';
 import { useParams } from "react-router-dom";
 import { getDocs, collection, query, where, limit, getDoc, doc } from 'firebase/firestore';
 import { db } from '../../firebase/client.js';
+import { getProductImage } from '../../utils/productImage.js';
 import ItemList from '../itemList/ItemList';
 import './itemListContainer.css';
 
@@ -22,7 +23,10 @@ const ItemListContainer = () => {
       const q = category ? query(productsRef, where("category", "==", category)) : productsRef;
 
       const data = await getDocs(q);
-      const dataFiltrada = data.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+      const dataFiltrada = data.docs.map((doc) => {
+        const product = doc.data();
+        return { id: doc.id, ...product, image: getProductImage(product.image) };
+      });
       console.log(dataFiltrada);
       setProducts(dataFiltrada);
     } catch (error) {

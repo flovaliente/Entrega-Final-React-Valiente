@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from "react-router-dom";
 import { getDocs, collection, query, where, limit, getDoc, doc } from 'firebase/firestore';
 import { db } from '../../firebase/client.js';
+import { getProductImage } from '../../utils/productImage.js';
 import ItemDetail from '../itemDetail/ItemDetail.jsx';
 import "./itemDetailContainer.css"
 
@@ -18,7 +19,8 @@ const ItemDetailContainer = () => {
     const getProduct = () =>{
         getDoc(productRef).then((snapshot =>{
         if(snapshot.exists()){
-            const productData = { id: snapshot.id, ...snapshot.data() };
+            const data = snapshot.data();
+            const productData = { id: snapshot.id, ...data, image: getProductImage(data.image) };
             console.log( productData);
             setProduct(productData);
         }
